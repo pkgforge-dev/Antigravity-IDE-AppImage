@@ -6,7 +6,7 @@ ARCH=$(uname -m)
 
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
-pacman -Syu --noconfirm patchelf libnss_nis nss-mdns nss
+pacman -Syu --noconfirm patchelf libnss_nis nss-mdns nss imagemagick
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
@@ -29,4 +29,10 @@ echo "$(echo "$link" | grep -oP 'stable/\K[0-9]+\.[0-9]+\.[0-9]+')" > ~/version
 mkdir -p ./AppDir/bin ./AppDir/share/applications
 curl -sL "https://aur.archlinux.org/cgit/aur.git/plain/antigravity-ide.desktop?h=antigravity-ide" | sed 's|^Exec=/usr/bin/|Exec=|g' > ./AppDir/antigravity-ide.desktop
 tar -xvzf /tmp/temp.tar.gz --strip-components=1 -C ./AppDir/bin
+
+# The bundled code.png is 1024x1024; use a 512x512 copy for the AppImage icon.
+magick ./AppDir/bin/resources/app/resources/linux/code.png \
+	-resize 512x512! -depth 8 -strip -define png:compression-level=9 \
+	./AppDir/.DirIcon
+cp ./AppDir/.DirIcon ./AppDir/antigravity-ide.png
 curl -sL "https://aur.archlinux.org/cgit/aur.git/plain/antigravity-ide-url-handler.desktop?h=antigravity-ide" | sed 's|^Exec=/usr/bin/|Exec=|g' > ./AppDir/share/applications/antigravity-ide-url-handler.desktop
