@@ -6,7 +6,7 @@ ARCH=$(uname -m)
 
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
-pacman -Syu --noconfirm patchelf libnss_nis nss-mdns nss imagemagick
+pacman -Syu --noconfirm patchelf nss imagemagick
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
